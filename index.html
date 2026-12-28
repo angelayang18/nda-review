@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the bad flag</title>
+<meta name="description" content="A two-minute contract review exercise by Angela Yang, for the OpenSesame Legal internship, Summer 2027.">
+<style>
+/* A printed contract proof: one white sheet, comments in the margin, hairline rules. One fixed ink-on-paper palette in both themes. */
+:root{color-scheme:light;--bg:#F8F8F6;--sheet:#FFFFFF;--ink:#18181B;--soft:#575652;--hair:#E6E5E0;--del:#991B1B;--delbg:#FEE2E2;--ins:#1E40AF;--doc:Georgia,serif;--ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0;box-shadow:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui);overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding:0 max(3vw,16px)}
+h1,h2,h3{font-weight:600;line-height:1.25;margin:0;text-wrap:balance}
+p{margin:0 0 12px}p:last-child{margin-bottom:0}a{color:inherit;text-underline-offset:3px}
+button{font:500 14px/1.2 var(--ui);color:var(--ink);cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{padding-top:56px;padding-bottom:28px;border-bottom:1px solid var(--hair)}
+.who{font:400 13px/1.5 var(--ui);color:var(--soft)}
+.mast h1{font-size:26px;letter-spacing:-0.02em;margin:8px 0 12px}.mast p{max-width:64ch;font-size:15px;line-height:1.6}.mast .who{font-size:13px;margin:0}
+</style>
+<header class="in"><div class="mast">
+<p class="who">Angela Yang, for the OpenSesame Legal internship, Summer 2027</p>
+<h1>One of these AI flags is wrong</h1>
+<p>You’re reviewing an NDA for Northwind Labs. Brightpath sent it back with three changes. A review tool flagged each change and cited a section of Northwind’s template. One of the flags is wrong. Open the cited sections and find it.</p>
+<p>It takes about two minutes. You can also <a href="#about">skip to the part about me</a>.</p>
+</div></header>
+
+<style>
+.key{color:var(--soft);font-size:14px;padding:22px 0 18px;margin:0}
+ins{color:var(--ins);text-decoration:underline;text-underline-offset:3px}del{color:var(--del);background:var(--delbg);text-decoration:line-through}
+.c{display:grid;grid-template-columns:62fr 38fr;column-gap:36px}
+.txt{background:var(--sheet);border-left:1px solid var(--hair);border-right:1px solid var(--hair);padding:16px clamp(24px,5vw,56px);display:grid;grid-template-columns:44px minmax(0,1fr);font:15.5px/1.65 var(--doc);align-content:start}
+.top .txt{border-top:1px solid var(--hair);padding-top:40px;padding-bottom:0}.ttl{grid-column:1/-1;text-align:center;padding-bottom:28px}.ttl h2{font:600 20px/1.3 var(--doc)}.ttl p{color:var(--soft);margin-top:4px}
+.c:last-child .txt{border-bottom:1px solid var(--hair);padding-bottom:44px}
+.num{font-weight:600}.s{padding-bottom:16px}.txt h3{font:600 15.5px/1.65 var(--doc)}
+.note{padding:16px 0 24px;border-top:1px solid var(--hair);font-size:15px}.top .note{border:0;padding-bottom:10px;color:var(--soft);font:400 13px/1.5 var(--ui);align-self:end}
+.note h3{font:600 13px/1.5 var(--ui);margin-bottom:4px}
+details{margin:12px 0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+summary{list-style:none;cursor:pointer;padding:11px 0;font:400 13px/1.5 var(--ui)}summary::-webkit-details-marker{display:none}
+summary::before{content:'+ '}details[open] summary::before{content:'− '}
+details p{font:15.5px/1.65 var(--doc);padding-bottom:12px}
+.b{display:flex;gap:8px}.b button{flex:0 0 auto;min-height:32px;padding:6px 12px;font-size:13px;border:1px solid #D6D5D0;border-radius:3px;background:#FFF}
+.b button:hover{background:#ECEBE6;border-color:#A8A7A1;color:var(--ink)}
+.b button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#FFF}
+.fb p{margin-top:12px}
+.end{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;min-height:56px;margin-top:6px;font:400 13px/1.5 var(--ui)}.end p{margin:0}
+.end button{font:inherit;background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.doc{border:1px solid var(--hair)}.c{grid-template-columns:minmax(0,1fr);column-gap:0}.txt,.top .txt,.c:last-child .txt{border:0;padding:16px;grid-template-columns:36px minmax(0,1fr)}.top .txt{padding-top:24px;padding-bottom:0}article.c+article.c .txt{border-top:1px solid var(--hair)}.note{padding:16px}.top .note{display:none}}
+</style>
+<main class="in"><div>
+<p class="key"><del>Red</del> was deleted and <ins>blue</ins> was added. The companies and the NDA are made up. The flags were written ahead of time with Claude, so no AI is running on this page. None of this is legal advice.</p>
+<div class="doc" id="list"></div>
+<div class="end"><p id="tally" role="status">0 of 3 flags checked</p><button id="show" type="button">Show me the answer</button></div>
+</div></main>
+
+<style>
+.me{max-width:640px;margin-top:76px}.last{margin:40px 0 88px}
+.row+.row{margin-top:40px}.row h2{font-size:17px;margin-bottom:10px}.row p{line-height:1.65}
+</style>
+<section class="in" id="about"><div class="me">
+<div class="row"><h2>I click the citations</h2><div>
+<p>Last summer I interned at opAIda and built a patent drafting tool with Claude and Cursor. It cited sources for what it wrote. When I tested it, I clicked the citations and found some that went to the wrong source. My search queries were too generic. I rewrote them, and the citations started finding the right passages.</p>
+<p>The tool was designed so a patent agent or attorney reviews each draft before it’s filed. A bad citation costs that person time if they catch it. If they miss it, it could end up in the application.</p>
+</div></div>
+<div class="row"><h2>What I’ve built with AI</h2><div>
+<p>The patent tool takes a description of an invention and drafts the application one section at a time. Patent applications have strict rules about what goes where, so a first draft is slow to write. I compared the tool’s drafts to real applications and rewrote my prompts where they didn’t match.</p>
+<p>I made this page with Claude too. It started as a tool that compares an NDA to a template and marks what changed.</p>
+</div></div>
+<div class="row"><h2>AI in learning</h2><div>
+<p>In July I taught prompt engineering and Git to middle and high school students at an IBM SkillsBuild bootcamp. I think you should learn the basics of coding before you let AI do it for you. Otherwise you can’t tell when it’s wrong.</p>
+<p>What I like about AI for training is that it makes practice easier to build. I could have made a slide that says “check your sources.” I’d rather you go find the bad one.</p>
+</div></div>
+</div></section>
+
+<section class="in"><div class="me last">
+<div class="row"><h2>Why your legal team</h2><div>
+<p>I’m a sophomore at Penn majoring in AI, and I’m planning on law school for IP and tech law. I wrote a white paper on AI training data and copyright. For a tech law class I wrote about hiring algorithms and data brokers.</p>
+<p>I haven’t worked on an in-house legal team yet, and I want to. Yours handles contracts, IP, and privacy for a company that sells training courses, and you’re looking at AI tools for your own work. I’d like to help review agreements and update the playbooks. I’d also be glad to test the AI tools and tell you where they get things wrong.</p>
+<p><a href="https://www.linkedin.com/in/angelafyang" target="_blank" rel="noopener noreferrer">linkedin.com/in/angelafyang</a><br><a href="https://medium.com/@angelafyang18" target="_blank" rel="noopener noreferrer">medium.com/@angelafyang18</a><br><a href="mailto:afyang@engineering.upenn.edu">afyang@engineering.upenn.edu</a></p>
+</div></div>
+</div></section>
+
+<script>{
+const C=[
+{id:'use',n:'§2',t:'Use',d:'The receiving party may use Confidential Information <del>only</del> for the Purpose <ins>and to improve its internal models and services</ins>.',r:'High risk',why:'Draft §2 deletes “only” and adds use for internal models and services. Template §2 limits use to the Purpose. Restore Template §2.',src:'Template §2, Use',s:'The receiving party may use Confidential Information only for the Purpose.',ok:1,f:'Template §2 says “only for the Purpose.” The draft took that out, so the flag is right.'},
+{id:'term',n:'§4',t:'Survival',d:'Confidentiality obligations survive for <del>three (3) years</del> <ins>six (6) months</ins> after disclosure.',r:'Medium risk',why:'Draft §4 cuts survival from three years to six months. Template §4 requires three years. Restore Template §4.',src:'Template §4, Survival',s:'Confidentiality obligations survive for three (3) years after disclosure.',ok:1,f:'Template §4 says three years. The draft says six months, so the flag is right.'},
+{id:'memory',n:'§6',t:'Residuals',d:'<ins>The receiving party may use Residuals for any purpose. “Residuals” means information retained in the unaided memory of personnel who had access to Confidential Information.</ins>',r:'Low risk',why:'Draft §6 permits use of information retained in unaided memory. Already excluded under Template §3. Accept as drafted.',src:'Template §3, Exclusions',s:'Confidential Information does not include information that (a) is or becomes public through no fault of the receiving party, (b) was already known to the receiving party, (c) is independently developed without use of Confidential Information, or (d) is lawfully received from a third party.',ok:0,f:'Template §3 has four exclusions and memory isn’t one of them. This clause is new. It would let Brightpath use whatever its people remember from Northwind’s files. I’d send it to an attorney.'}];
+const K={use:['§3','Exclusions',C.find(c=>c.id==='memory').s],term:['§5','Return or destruction','On written request, the receiving party will return or destroy Confidential Information within thirty (30) days and confirm in writing that it has done so.'],memory:['§7','Governing law','This Agreement is governed by the laws of the State of Delaware.']};
+const sec=(n,t,d)=>`<span class="num">${n}</span><div class="s"><h3>${t}</h3><p>${d}</p></div>`;
+const $=i=>document.getElementById(i);let S={};
+$('list').innerHTML='<div class="c top"><div class="txt"><div class="ttl"><h2>Mutual Nondisclosure Agreement</h2><p>Brightpath draft, marked against the Northwind Labs template</p></div>'+sec('§1','Purpose','The parties are sharing certain nonpublic business and technical information solely to evaluate a potential commercial relationship (the “Purpose”).')+'</div><div class="note">Comments</div></div>'+C.map((c,i)=>`<article class="c"><div class="txt">${sec(c.n,c.t,c.d)}${sec(...K[c.id])}</div><div class="note"><h3>[${i+1}] AI flag: ${c.r}</h3><p>${c.why}</p><details id="d-${c.id}"><summary>Cites ${c.src}</summary><p>${c.s}</p></details><div class="b" role="group" aria-label="Your call on ${c.n} ${c.t}"><button type="button" data-c="${c.id}" data-v="1" aria-pressed="false">Flag holds up</button><button type="button" data-c="${c.id}" data-v="0" aria-pressed="false">Flag is wrong</button></div><div class="fb" id="f-${c.id}" role="status"></div></div></article>`).join('');
+const draw=()=>{let n=0;for(const c of C){const v=S[c.id],on=v!==undefined;if(on)n++;
+document.querySelectorAll(`[data-c=${c.id}]`).forEach(b=>b.setAttribute('aria-pressed',on&&+b.dataset.v===v));
+$('f-'+c.id).innerHTML=on?`<p>${v===c.ok?(c.ok?'':'You found it. '):(c.ok?'Not this one. ':'This is the bad one. ')}${c.f}</p>`:'';if(on)$('d-'+c.id).open=true}
+$('tally').textContent=S.memory===0?'You found the bad flag: §6 Residuals.':(S.memory===1||S.memory===-1)?'The bad flag was §6 Residuals.':n+' of 3 flags checked';$('show').hidden=S.memory!==undefined};
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S[b.dataset.c]=+b.dataset.v;draw()}});
+document.querySelector('a[href="#about"]').addEventListener('click',e=>{e.preventDefault();$('about').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('show').addEventListener('click',()=>{S.memory=-1;draw();$('f-memory').scrollIntoView({block:'center'})});
+draw();
+}</script>
+</body>
+</html>
